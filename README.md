@@ -24,8 +24,9 @@ local vision model — nothing leaves the machine.
    | `tags` | AI-generated tags |
    | `confidence` | model confidence score (0–1) |
 
-3. **AI tagging** (in progress) — `app.py` will use **Qwen2.5-VL (3B)** via Ollama
-   to describe/tag images locally. The model is already pulled and verified.
+3. **AI tagging** (in progress) — `app.py` drives the pipeline end to end using
+   **Qwen2.5-VL (3B)** via Ollama to describe/tag images locally. The model is
+   already pulled and verified.
 
 ## Project layout
 
@@ -45,8 +46,13 @@ Requires Python 3.10+. From the project root:
 ```bash
 python3 -m venv venv
 source venv/bin/activate
-pip install pillow imagehash ollama pydantic
+pip install pillow imagehash ollama pydantic pillow-heif cairosvg
 ```
+
+Supported formats: jpg, jpeg, png, webp, gif, bmp, tiff, avif, heic (iPhone
+photos), and svg (rasterized at scan time). Nested folder structures are
+scanned recursively; thumbnails are keyed by full path so same-named files in
+different folders don't collide.
 
 ### Ollama (WSL2 service)
 
@@ -74,10 +80,26 @@ response = client.chat(model="qwen2.5vl:3b", messages=[...])
 
 ## Usage
 
+```bash
+python app.py scan /path/to/dataset   # inventory any folder tree
+python app.py analyze                 # AI-tag unanalyzed images (~100s each on CPU)
+python app.py dedup                   # drop byte-identical / visually identical copies
+python app.py sort                    # move analyzed images into data/sorted/<Category>/
+python app.py rename                  # rename images to slugs of their AI descriptions
+```
+
+Or in Python:
+
 ```python
 from src.scanner import scan_directory
+from src.ai_analyzer import process_batch
+from src.sorter import remove_duplicates, sort_analyzed, rename_by_description
 
 scan_directory("assets")
+process_batch(50)
+remove_duplicates()
+sort_analyzed()
+rename_by_description()
 ```
 
 Results land in `data/inventory.db`; thumbnails in `data/thumbnails/`.

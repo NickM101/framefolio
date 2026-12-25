@@ -54,8 +54,9 @@ def normalize_category(raw: str) -> str:
 
 def encode_image(img_path: str) -> str:
     """Read, downscale and JPEG-encode an image to a base64 string."""
-    with Image.open(img_path) as img:
-        img = img.convert("RGB")
+    from src.imaging import load_image, flatten_rgb
+    with load_image(img_path) as img:
+        img = flatten_rgb(img)
         img.thumbnail((MAX_DIMENSION, MAX_DIMENSION))
         buf = io.BytesIO()
         img.save(buf, "JPEG", quality=85)
