@@ -12,7 +12,7 @@ _STOPWORDS = {
     "the", "a", "an", "this", "that", "it", "its", "is", "are", "was",
     "of", "and", "with", "for", "on", "in", "to", "which", "image",
     "photo", "picture", "shows", "showing", "displaying", "displays",
-    "featuring", "various", "appears", "appear",
+    "featuring", "various", "appears", "appear", "screenshot", "webpage",
 }
 
 def _slug_from_description(description, max_words=5):
