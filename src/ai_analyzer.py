@@ -21,6 +21,37 @@ class ImageAnalysis(BaseModel):
     tags: List[str]
     confidence: float
 
+# Canonical folders the model must pick from, so we don't get a million
+# one-off category strings ("Fashion", "Fashion Retail", "Fashion E-commerce"...).
+CATEGORIES = [
+    "Business", "E-commerce", "Technology", "Web & Design",
+    "Health & Wellness", "Real Estate", "Travel & Hospitality",
+    "Environment & Energy", "Construction", "Outdoors & Sports", "Other",
+]
+
+# Keyword rules for mapping raw model output onto the canonical list.
+# Order matters: specific keywords are checked before generic ones.
+_CATEGORY_RULES = [
+    (("construction",), "Construction"),
+    (("fashion", "retail"), "E-commerce"),
+    (("shopping", "e-commerce", "ecommerce", "store"), "E-commerce"),
+    (("hotel", "travel", "booking", "hospitality"), "Travel & Hospitality"),
+    (("wellness", "spa", "health", "medical"), "Health & Wellness"),
+    (("estate", "property"), "Real Estate"),
+    (("environment", "climate", "energy", "sustainability"), "Environment & Energy"),
+    (("outdoor", "gear", "sports"), "Outdoors & Sports"),
+    (("software", "tech", "app", "mobile"), "Technology"),
+    (("web design", "website", "web"), "Web & Design"),
+    (("business", "corporate", "finance", "agency"), "Business"),
+]
+
+def normalize_category(raw: str) -> str:
+    text = raw.lower()
+    for keywords, canonical in _CATEGORY_RULES:
+        if any(k in text for k in keywords):
+            return canonical
+    return "Other"
+
 def encode_image(img_path: str) -> str:
     """Read, downscale and JPEG-encode an image to a base64 string."""
     with Image.open(img_path) as img:
