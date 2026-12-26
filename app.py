@@ -1,4 +1,4 @@
-"""CLI for the image inventory pipeline.
+"""Framefolio — CLI for the design-frame inventory pipeline.
 
 Usage:
     python app.py scan <directory>   # inventory a dataset (any subfolders, many formats)

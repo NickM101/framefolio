@@ -1,8 +1,8 @@
 <div align="center">
 
-# Image Manager
+# Framefolio
 
-**Organize thousands of images with a local AI vision model — no cloud, no API keys, nothing leaves your machine.**
+**Organize design wireframes and UI screens with a local AI vision model — no cloud, no API keys, nothing leaves your machine.**
 
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-16A34A)](LICENSE)
@@ -18,11 +18,14 @@
 
 ## ✨ Features
 
-- **Recursive scanning** — point it at any folder tree; images are inventoried in SQLite with SHA-256 and perceptual hashes (pHash) plus generated thumbnails.
+Framefolio turns a messy folder of website and mobile-app design captures into
+a tagged, deduplicated, categorized library:
+
+- **Recursive scanning** — point it at any folder tree; design images are inventoried in SQLite with SHA-256 and perceptual hashes (pHash) plus generated thumbnails.
 - **9 image formats** — jpg, jpeg, png, webp, gif, bmp, tiff, avif, heic (iPhone photos), and svg (rasterized automatically).
 - **Local AI tagging** — Qwen2.5-VL (3B) via Ollama writes a description, category, tags, and a confidence score for every image. 100% offline.
 - **Smart deduplication** — removes byte-identical copies (sha256) and visually identical re-encodes (perceptual hash), keeping one copy of each.
-- **Category sorting** — images are moved into clean category folders (`E-commerce`, `Real Estate`, `Health & Wellness`…). The model's verbose output is normalized through a keyword layer so you get ~10 tidy folders, not 50 near-duplicates.
+- **Category sorting** — frames are moved into clean category folders (`E-commerce`, `Real Estate`, `Health & Wellness`…). The model's verbose output is normalized through a keyword layer so you get ~10 tidy folders, not 50 near-duplicates.
 - **Readable renames** — `724559915_4535594383…n.jpg` becomes `logistics-company-website-showcasing-services.jpeg`, derived from the AI description.
 - **Idempotent pipeline** — every stage is safe to re-run: re-scans are ignored via `INSERT OR IGNORE`, dedup keeps one copy, renames skip already-renamed files.
 
