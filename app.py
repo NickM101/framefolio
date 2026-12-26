@@ -15,7 +15,7 @@ import argparse
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Image inventory & AI tagging pipeline")
+    parser = argparse.ArgumentParser(description="Framefolio — design-frame inventory & AI tagging pipeline")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     scan = sub.add_parser("scan", help="scan a directory tree into the inventory")
