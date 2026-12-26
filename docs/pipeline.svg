@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="170" viewBox="0 0 900 170" role="img" aria-label="Pipeline: Scan, Analyze, Dedup, Sort, Rename">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="900" height="170" fill="#f8fafc"/>
+
+  <!-- Stage 1: Scan -->
+  <g>
+    <rect x="20" y="45" width="150" height="80" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+    <path d="M 52 70 h 14 l 5 6 h 20 a 4 4 0 0 1 4 4 v 18 a 4 4 0 0 1 -4 4 h -39 a 4 4 0 0 1 -4 -4 v -24 a 4 4 0 0 1 4 -4 z"
+          fill="none" stroke="#4f46e5" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="95" y="105" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e1b4b">1. Scan</text>
+    <text x="95" y="119" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">recursive · 9 formats</text>
+  </g>
+
+  <line x1="172" y1="85" x2="192" y2="85" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: Analyze -->
+  <g>
+    <rect x="196" y="45" width="150" height="80" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+    <path d="M 245 68 l 3.5 9 9 3.5 -9 3.5 -3.5 9 -3.5 -9 -9 -3.5 9 -3.5 z" fill="#0d9488"/>
+    <circle cx="264" cy="70" r="2.5" fill="#0d9488"/>
+    <circle cx="248" cy="64" r="2" fill="#0d9488"/>
+    <text x="271" y="105" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#134e4a">2. Analyze</text>
+    <text x="271" y="119" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">local vision model</text>
+  </g>
+
+  <line x1="348" y1="85" x2="368" y2="85" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: Dedup -->
+  <g>
+    <rect x="372" y="45" width="150" height="80" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <rect x="415" y="68" width="30" height="24" rx="3" fill="none" stroke="#d97706" stroke-width="2.5"/>
+    <rect x="421" y="62" width="30" height="24" rx="3" fill="none" stroke="#d97706" stroke-width="2.5" opacity="0.55"/>
+    <text x="447" y="105" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#78350f">3. Dedup</text>
+    <text x="447" y="119" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">sha256 + perceptual</text>
+  </g>
+
+  <line x1="524" y1="85" x2="544" y2="85" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4: Sort -->
+  <g>
+    <rect x="548" y="45" width="150" height="80" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <rect x="588" y="64" width="16" height="13" rx="2.5" fill="#16a34a"/>
+    <rect x="606" y="64" width="16" height="13" rx="2.5" fill="#16a34a" opacity="0.6"/>
+    <rect x="588" y="80" width="16" height="13" rx="2.5" fill="#16a34a" opacity="0.6"/>
+    <rect x="606" y="80" width="16" height="13" rx="2.5" fill="#16a34a" opacity="0.3"/>
+    <text x="623" y="105" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#14532d">4. Sort</text>
+    <text x="623" y="119" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">into categories</text>
+  </g>
+
+  <line x1="700" y1="85" x2="720" y2="85" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 5: Rename -->
+  <g>
+    <rect x="724" y="45" width="150" height="80" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <path d="M 772 66 h 16 l 8 8 -8 8 h -16 a 3 3 0 0 1 -3 -3 v -10 a 3 3 0 0 1 3 -3 z" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="776" cy="74" r="2.5" fill="#7c3aed"/>
+    <text x="799" y="105" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#4c1d95">5. Rename</text>
+    <text x="799" y="119" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">readable slugs</text>
+  </g>
+
+  <!-- caption -->
+  <text x="450" y="155" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">everything runs locally — images never leave the machine</text>
+</svg>
