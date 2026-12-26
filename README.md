@@ -123,6 +123,9 @@ src/
 ├── sorter.py       # dedup, category sorting, description-slug renames
 ├── imaging.py      # shared loaders (SVG rasterization, HEIC, transparency)
 ├── db.py           # SQLite schema + auto-migrations
+scripts/
+└── find_similar_images.py  # companion: standalone similarity checker (imagehash demo,
+                             # supports ahash/phash/dhash/whash/colorhash/crop-resistant)
 data/
 ├── inventory.db    # the inventory
 ├── thumbnails/     # generated previews
